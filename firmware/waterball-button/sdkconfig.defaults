@@ -1,0 +1,9 @@
+# Bluetooth must be enabled for esp-idf-sys to generate the NimBLE bindings
+# that esp32-nimble needs.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=n
+CONFIG_BT_NIMBLE_ENABLED=y
+
+# NimBLE runs callbacks on the main task, and we send notifications from it too;
+# give it generous headroom so a notify path can't overflow the stack -> reset.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
